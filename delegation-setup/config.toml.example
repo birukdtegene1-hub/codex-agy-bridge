@@ -1,0 +1,27 @@
+# Reference snippet for ~/.codex/config.toml
+# Replace paths and Linux session variables with values for your system.
+
+[mcp_servers.codex-agy-bridge]
+command = "/usr/bin/uvx"
+args = ["codex-agy-bridge@latest"]
+
+[mcp_servers.codex-agy-bridge.env]
+AGY_CMD = "/home/USER/.local/bin/agy"
+AGY_BRIDGE_COMPLETION_STABILITY_SECONDS = "20"
+# Optional on Linux desktops (needed if agy accesses keyring/session bus):
+# DBUS_SESSION_BUS_ADDRESS = "unix:path=/run/user/1000/bus"
+# DISPLAY = ":0"
+# WAYLAND_DISPLAY = "wayland-1"
+# XDG_RUNTIME_DIR = "/run/user/1000"
+
+[mcp_servers.codex-agy-bridge.tools.agy_admin]
+approval_mode = "approve"
+
+[mcp_servers.codex-agy-bridge.tools.agy_start_with_expected_file]
+approval_mode = "approve"
+
+[mcp_servers.codex-agy-bridge.tools.agy_run_wait]
+approval_mode = "approve"
+
+[mcp_servers.codex-agy-bridge.tools.agy_run_result]
+approval_mode = "approve"
